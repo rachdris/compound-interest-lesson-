@@ -1234,6 +1234,9 @@ body.vlook .calc h2{font-size:22px}
   .ciw .ckey.kin{background:#8FBDD6}
   .ciw .ckey.kint{background:#00618C}
   .ciw .clegend{margin-top:18px}
+  .ciw .ckey.kc{background:#0c3441}
+  .ciw .ckey.ks{background:#14614f}
+  .ciw .ckey.ki{background:#C9A35B}
   @media (max-width:560px){ .ciw .cgrid{grid-template-columns:1fr} }
 
   /* ---------------------------------------------------------------------
@@ -1319,6 +1322,24 @@ body.vlook .calc h2{font-size:22px}
     font:700 18px/1.3 var(--v-sans);color:var(--v-ink);cursor:pointer}
   .vt .ciw .csel:focus{outline:none;border-bottom-color:var(--v-green)}
   .vt .ciw .csel:focus-visible{outline:2px solid var(--v-green);outline-offset:2px}
+
+  /* v7: investing and borrowing as plain text under one heading, each ending in
+     a signpost to its full lesson. Everything at the text width except the
+     scrolling chart. */
+  .vt .prose .sublab{margin:1.6em 0 .35em;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--v-green)}
+  .vt .prose .sublab + p{margin-top:0}
+  .vt .prose a.sign{display:block;position:relative;margin:1em 0 1.2em;
+    padding:13px 44px 13px 18px;background:#fff;border:1px solid var(--v-line);
+    border-left:3px solid var(--v-green);border-radius:0 14px 14px 0;text-decoration:none}
+  .vt .prose a.sign:hover{background:var(--v-green-soft)}
+  .vt .prose a.sign .slab{display:block;font-size:11px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--v-muted)}
+  .vt .prose a.sign .sname{display:block;margin-top:2px;font-family:var(--v-serif);
+    font-weight:700;font-size:18px;line-height:1.3;color:var(--v-ink)}
+  .vt .prose a.sign::after{content:"";position:absolute;right:20px;top:50%;
+    width:8px;height:8px;margin-top:-4px;border-top:2px solid var(--v-green);
+    border-right:2px solid var(--v-green);transform:rotate(45deg)}
 
   /* calculator: Vercel card. Label left, value right on ruled rows,
      navy result block with a large serif figure. */
@@ -1456,13 +1477,13 @@ body.vlook .calc h2{font-size:22px}
            draft is saved as compound-interest-draft1.html. -->
       <article class="prose" id="read" data-edit="article body">
         <p>You've probably heard the advice to <em>make your money work for you.</em> <strong>Compounding </strong>is the idea behind it: growth builds on growth. You earn interest or returns not only on your original amount, but also on what it has already earned.</p>
-        <h3>Compounding when you save</h3>
+        <h3>Compound interest in action</h3>
         <div class="sb" data-sb>
         <div class="scroller" id="sb-scroller" role="group" aria-label="Chart that changes as you scroll: how compound interest works">
         <div class="layout">
           <div class="steps" id="sb-steps">
             <div class="step"><p>Say you put $1,000 into a savings account that earns 5% interest, applied once a year. After one year your balance would be <strong>$1,050</strong>. You earned <strong class="gr">$50</strong> in interest.</p></div>
-            <div class="step"><p>If you let your money grow, in the second year, the 5% interest is applied to both the initial $1,000 you put in and the $50 you earned. So after year two, your balance would be <strong>$1,102.50</strong>. Earning interest on your interest like this is called <strong>compound interest</strong>.</p></div>
+            <div class="step"><p>If you let your money grow, in the second year, the 5% interest is applied to both the initial $1,000 you put in and the $50 you earned. So after year two, your balance would be <strong>$1,102.50</strong>.</p></div>
             <div class="step"><p>Over time, the effect persists: you earn more interest in each successive year. Your money grows exponentially.</p></div>
             <div class="step"><p>How often interest is applied, known as the <strong>compounding frequency</strong>, matters. The more often compounding occurs, the faster your money grows. Say that instead of once a year, the interest is applied to your savings account every month. After 50 years, your balance would be <strong>$12,119</strong>, compared with $11,467 when interest is applied once a year.</p></div>
           </div>
@@ -1533,19 +1554,22 @@ body.vlook .calc h2{font-size:22px}
         </div>
           </div>
         </div>
-        <h3>Compounding when you invest</h3>
-        <p>The same principle of compounding applies when you invest in the stock market, where it's called <strong>compound growth</strong>. Instead of a fixed interest rate, you earn a return from <a href="#dividends">dividends</a> and a rise in the stock price. Returns that stay invested earn returns of their own. But returns change from year to year, so growth isn't steady or guaranteed and losses can compound too.</p>
-        <h3>Compounding when you borrow</h3>
-        <p><strong>Compounding can also work against you</strong>. If you carry a balance on a credit card or a line of credit, interest is calculated on the unpaid balance and added to what you owe. The next month, you're charged interest on that larger amount.</p>
-        <p>If your payment is less than the interest added, your balance grows.</p>
-        <p><em>Note for Matt: eventually here I would add in a link to a new page that goes into detail about credit cards and how costly they can be. </em></p>
+        <h3>Where else compounding shows up</h3>
+        <p>The same idea applies when you invest and with some kinds of debt.</p>
+        <p class="sublab">When you invest</p>
+        <p>When you invest in the stock market, your money grows through investment returns (like dividends and rising stock prices) rather than a fixed interest rate. Returns that stay invested earn returns of their own, often called <strong>compound growth</strong>. But returns change from year to year, so growth isn't steady or guaranteed and losses can compound too.</p>
+        <p class="sublab">When you borrow</p>
+        <p><strong>Compounding can also work against you</strong>. When you carry a balance on a credit card or a line of credit, interest is calculated on the unpaid balance and added to what you owe. The next month, you're charged interest on that larger balance. If your payments don't cover the new interest, your debt grows faster over time.</p>
+        <a class="sign" href="#">
+          <span class="slab">Related lesson</span>
+          <span class="sname">What do credit cards really cost?</span></a>
         <details class="math">
           <summary>The math behind compounding</summary>
           <div class="dbody">
             <div class="formula"><var>FV</var><span class="op">=</span><var>C</var><span class="op">&times;</span><span class="grp"><span class="par">(</span>1<span class="op">+</span><span class="frac"><span class="num"><var>r</var></span><span class="den"><var>n</var></span></span><span class="par">)</span><sup class="pow"><var>nT</var></sup></span></div>
             <p>This is called the Future Value formula and it can be used to find the value of an amount in the future. Key components:</p>
             <ul>
-              <li>The inital amount (<var>C</var>, for cash flow)</li>
+              <li>The initial amount (<var>C</var>, for cash flow)</li>
               <li>The annual interest rate (<var>r</var>)</li>
               <li>How many times a year interest is added (<var>n</var>, for compounding frequency). For example, <var>n</var> = 1 if interest is added once a year, or 12 if it is added monthly.</li>
               <li>Time in years (<var>T</var>)</li>
@@ -1562,12 +1586,12 @@ body.vlook .calc h2{font-size:22px}
 
         <div class="cgrid">
           <div class="cfield">
-            <label for="ci-start">Starting amount</label>
+            <label for="ci-start">Initial amount</label>
             <div class="cin"><span class="cpre">$</span>
               <input id="ci-start" type="text" inputmode="decimal" value="1,000" /></div>
           </div>
           <div class="cfield">
-            <label for="ci-rate">Yearly interest rate</label>
+            <label for="ci-rate">Annual interest rate</label>
             <div class="cin">
               <input id="ci-rate" type="text" inputmode="decimal" value="5" />
               <span class="csuf">%</span></div>
@@ -1597,11 +1621,12 @@ body.vlook .calc h2{font-size:22px}
 
         <div class="cfig">
           <div class="clegend">
-            <span class="ckey kin"></span><span>What you put in</span>
-            <span class="ckey kint"></span><span>Interest</span>
+            <span class="ckey kc"></span><span>Initial amount</span>
+            <span class="ckey ks"></span><span>Interest on initial amount</span>
+            <span class="ckey ki"></span><span>Interest on interest</span>
           </div>
           <svg id="ci-chart" viewBox="0 0 460 252" role="img"
-               aria-label="Balance by year, split into what you put in and interest"></svg>
+               aria-label="Balance by year, split into the initial amount, interest on the initial amount, and interest on interest"></svg>
         </div>
 
         <button type="button" class="creset" id="ci-reset">Reset</button>
@@ -1925,7 +1950,8 @@ activate(0);
   function run(P, rate, n, years) {
     var rows = [];
     for (var y = 0; y <= years; y++)
-      rows.push({ y: y, b: P * Math.pow(1 + rate / 100 / n, n * y), put: P });
+      rows.push({ y: y, b: P * Math.pow(1 + rate / 100 / n, n * y), put: P,
+                 simple: P + P * rate / 100 * y });
     return rows;
   }
 
@@ -1976,25 +2002,28 @@ activate(0);
     svg.appendChild(el('text', T({ x: (x0 + x1) / 2, y: y0 + 2 * fs + 14,
       'text-anchor': 'middle' }), 'Years'));
 
-    var putPts = rows.map(function (r) { return X(r.y) + ',' + Y(r.put); });
-    var balPts = rows.map(function (r) { return X(r.y) + ',' + Y(r.b); });
+    /* Three layers, as in the lesson chart: the initial amount, interest on the
+       initial amount (simple interest), and interest on interest on top. */
+    var pts = function (k) { return rows.map(function (r) { return X(r.y) + ',' + Y(r[k]); }); };
+    var putPts = pts('put'), simPts = pts('simple'), balPts = pts('b');
     var base = X(n) + ',' + Y(0) + ' ' + X(0) + ',' + Y(0);
     svg.appendChild(el('polygon', { points: balPts.join(' ') + ' ' +
-      putPts.slice().reverse().join(' '), fill: '#00618C' }));
-    svg.appendChild(el('polygon', { points: putPts.join(' ') + ' ' + base, fill: '#8FBDD6' }));
+      simPts.slice().reverse().join(' '), fill: '#C9A35B' }));
+    svg.appendChild(el('polygon', { points: simPts.join(' ') + ' ' +
+      putPts.slice().reverse().join(' '), fill: '#14614f' }));
+    svg.appendChild(el('polygon', { points: putPts.join(' ') + ' ' + base, fill: '#0c3441' }));
   }
 
   function update() {
     var P = Math.max(0, num(F.start)), n = parseInt(F.freq.value, 10) || 1;
-    var rate = num(F.rate), yrs = Math.round(num(F.yrs));
+    var rate = Math.max(0, num(F.rate)), yrs = Math.round(num(F.yrs));
     yrs = Math.min(Math.max(yrs, 1), 60);
     var rows = run(P, rate, n, yrs), last = rows[rows.length - 1];
     $('ci-lab').textContent = 'Balance after ' + yrs + (yrs === 1 ? ' year' : ' years');
     $('ci-bal').textContent = money(last.b);
-    var growth = last.b - last.put;
-    $('ci-note').innerHTML = 'You put in <strong>' + money(last.put) + '</strong>. ' +
-      (growth >= 0 ? 'Interest added <strong>' + money(growth) + '</strong>.'
-                   : 'A negative rate took away <strong>' + money(-growth) + '</strong>.');
+    $('ci-note').innerHTML = 'Initial amount <strong>' + money(last.put) + '</strong>. ' +
+      'Interest on initial amount <strong>' + money(last.simple - last.put) + '</strong>. ' +
+      'Interest on interest <strong>' + money(last.b - last.simple) + '</strong>.';
     draw(rows);
   }
 
